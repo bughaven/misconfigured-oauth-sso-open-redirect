@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1stAPP - Profile</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(120deg, #4e73df, #1cc88a);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.5);
+            max-width: 500px;
+            width: 100%;
+        }
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: left;
+            color: #212529;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container px-4">
+        <div class="card p-4 text-center bg-dark bg-opacity-75 text-white">
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="App Logo" class="logo">
+            <h1 class="mb-3">Your Profile</h1>
+
+            <pre>{{ user_info | tojson(indent=2) }}</pre>
+
+            <div class="d-flex flex-column flex-md-row justify-content-center gap-2 mt-3">
+                <a href="/" class="btn btn-outline-light w-100 w-md-auto">Home</a>
+                <a href="/logout" class="btn btn-danger w-100 w-md-auto">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

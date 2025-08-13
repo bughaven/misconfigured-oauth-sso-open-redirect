@@ -1,0 +1,28 @@
+services:
+  provider-oauth:
+    build: .
+    container_name: provider-oauth
+    command: python provider.py
+    env_file:
+      - ./.env
+    ports:
+      - "8034:8034"
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_RUN_HOST=0.0.0.0
+
+  firstapp:
+    build: .
+    container_name: firstapp
+    command: python firstapp.py
+    env_file:
+      - ./.env
+    ports:
+      - "8035:8035"
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_RUN_HOST=0.0.0.0
+    depends_on:
+      - provider-oauth
